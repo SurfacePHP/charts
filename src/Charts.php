@@ -9,14 +9,14 @@ use Surface\Nsh;
 
 final class Charts
 {
-    public static function bar(string $id, array $rows, string $x, string $y, string $class = 'h-64'): Nsh
+    public static function bar(string $id, array $rows, string $x, string $y, string $class = 'h-64 fill-blue-500'): Nsh
     {
         return self::plot($id, $rows, [new Nsh($id . '-bar', 'Bar', [
             'value' => $y,
         ])], ['x' => $x, 'y' => $y, 'xScale' => ['type' => 'band']], $class);
     }
 
-    public static function line(string $id, array $rows, string $x, string $y, string $class = 'h-64'): Nsh
+    public static function line(string $id, array $rows, string $x, string $y, string $class = 'h-64 stroke-blue-500'): Nsh
     {
         return self::plot($id, $rows, [new Nsh($id . '-line', 'Line')], compact('x', 'y'), $class);
     }

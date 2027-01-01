@@ -19,6 +19,8 @@
 
 ## Installation
 
+With the offline SDK, run `surface plugin add charts` in the project. With Composer:
+
 ```sh
 composer require surfacephp/charts
 ```
@@ -45,6 +47,16 @@ $sales = Charts::bar('sales', [
 Rows are JSON objects. Use numeric measures. Charts::plot accepts custom NSH plot children for more complex charts.
 
 </details>
+
+## Platforms and migration
+
+On Linux, Android, Windows, macOS and iOS use a native host built with
+`charts`. No network or data-provider permission is needed. For 1.0.0,
+keep `bar()` and `line()` calls and pass `plot()` a list of mark components.
+An associative outer array or a list used as a row throws
+`InvalidArgumentException`. Supply a nonzero height and matching column keys.
+The SDK's `tests/android-features.php` checks the rendered heights for
+values 2, 8 and 4 and the line plot below them.
 
 ## Sponsors
 
